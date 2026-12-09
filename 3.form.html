@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Grade HTML Form</title>
+</head>
+<body>
+
+  <!-- multipart/form-data file upload ke liye zaroori hai -->
+  <form action="/api/v1/user-profile" method="POST" enctype="multipart/form-data" autocomplete="on">
+    
+    <!-- Hidden Input: Backend security (CSRF token) ya user ID bhejne ke liye -->
+    <input type="hidden" name="csrf_token" value="xyz987securetoken123">
+
+    <fieldset>
+      <legend>Professional Account Setup</legend>
+
+      <!-- 1. Auto-focus & Pattern Validation (Only Letters) -->
+      <div>
+        <label for="fullName">Full Name *</label>
+        <input 
+          type="text" 
+          id="fullName" 
+          name="full_name" 
+          pattern="[A-Za-z\s]{3,50}" 
+          title="Naam mein sirf letters hone chahiye (3 se 50 characters)"
+          autocomplete="name"
+          autofocus 
+          required>
+      </div>
+
+      <!-- 2. Mobile Keyboard Optimization (inputmode="numeric") & Indian Phone Regex -->
+      <div>
+        <label for="phone">Mobile Number (10 Digits) *</label>
+        <input 
+          type="tel" 
+          id="phone" 
+          name="phone" 
+          inputmode="numeric" 
+          pattern="[6-9]{1}[0-9]{9}" 
+          maxlength="10"
+          placeholder="9876543210"
+          aria-describedby="phoneHelp"
+          required>
+        <small id="phoneHelp">Sirf 10 digit ka valid Indian number daalein.</small>
+      </div>
+
+      <!-- 3. Datalist: Type + Autocomplete Suggestion -->
+      <div>
+        <label for="role">Target Job Role:</label>
+        <input list="roles-list" id="role" name="job_role" placeholder="Type or select role">
+        <datalist id="roles-list">
+          <option value="AI/ML Engineer">
+          <option value="Full Stack Developer">
+          <option value="Data Analyst">
+          <option value="SAP ABAP Developer">
+        </datalist>
+      </div>
+
+      <!-- 4. Advanced File Upload (Specific formats & Multiple files) -->
+      <div>
+        <label for="resume">Upload Resume (PDF only) *</label>
+        <input 
+          type="file" 
+          id="resume" 
+          name="resume_file" 
+          accept=".pdf,application/pdf" 
+          required>
+      </div>
+
+      <div>
+        <label for="certificates">Upload Certificates (Multiple Images/PDF):</label>
+        <input 
+          type="file" 
+          id="certificates" 
+          name="cert_files[]" 
+          accept="image/*,.pdf" 
+          multiple>
+      </div>
+
+      <!-- 5. Readonly vs Disabled -->
+      <div>
+        <label for="refCode">Referral Code (Readonly - Data server par jayega):</label>
+        <input type="text" id="refCode" name="referral" value="IND2026" readonly>
+      </div>
+
+      <div>
+        <label for="accountStatus">Account Status (Disabled - Data server par NAHI jayega):</label>
+        <input type="text" id="accountStatus" name="status" value="Pending Verification" disabled>
+      </div>
+
+      <!-- 6. Output Tag (Live calculation dikhane ke liye) -->
+      <div oninput="expOut.value = expRange.value + ' Years'">
+        <label for="expRange">Experience:</label>
+        <input type="range" id="expRange" name="experience" min="0" max="15" value="2">
+        <output name="expOut" for="expRange">2 Years</output>
+      </div>
+
+    </fieldset>
+
+    <!-- Action Buttons -->
+    <div>
+      <!-- Draft save karne ke liye 'formnovalidate' (bina required fields bhare submit karega) -->
+      <button type="submit" formaction="/api/v1/save-draft" formnovalidate>Save as Draft</button>
+      
+      <!-- Form clear karne ke liye -->
+      <button type="reset">Clear Form</button>
+      
+      <!-- Final Submit -->
+      <button type="submit">Final Submit</button>
+    </div>
+
+  </form>
+
+</body>
+</html>
